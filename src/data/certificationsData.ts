@@ -289,4 +289,26 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
     ],
     glowColor: 'rgba(255, 153, 0, 0.45)',
   },
+  {
+    id: 'coding-ninjas-frontend',
+    number: '13',
+    title: 'Web Development | Front End (Certificate of Excellence)',
+    organization: 'Coding Ninjas · NSDC',
+    issuerLogo: 'certificate',
+    description:
+      'Awarded the Certificate of Excellence (Top Performer) in Web Development | Front End by Coding Ninjas in association with NSDC, mentored by Manisha Khattar. Covered semantic HTML5, modern CSS3, responsive design, and JavaScript.',
+    tags: ['Frontend', 'JavaScript', 'Top Performer'],
+    skillsList: 'SKILLS • HTML5 • CSS3 • JAVASCRIPT • FRONTEND',
+    issueDate: 'Nov 2026',
+    year: '2026',
+    verifyUrl: 'https://certificate.codingninjas.com/',
+    image: getAssetUrl('certificates/coding-ninjas-frontend.png'),
+    competencies: [
+      { title: 'Semantic HTML5 & CSS3', icon: 'code' },
+      { title: 'Modern JavaScript (ES6+)', icon: 'optimize' },
+      { title: 'Responsive UI Design', icon: 'scale' },
+      { title: 'Top Performer Distinction', icon: 'security' },
+    ],
+    glowColor: 'rgba(249, 115, 22, 0.45)',
+  },
 ];

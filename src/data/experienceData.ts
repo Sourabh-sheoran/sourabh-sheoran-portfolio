@@ -1,17 +1,23 @@
+export interface FeaturedProject {
+  name: string;
+  tagline: string;
+  description: string;
+  url?: string;
+}
+
 export interface ExperienceItem {
   id: string;
   role: string;
   company: string;
+  companySubtitle?: string;
   companyUrl?: string;
+  logo?: string;
   period: string;
   location: string;
   type: 'Full-time' | 'Internship' | 'Contract' | 'Part-time';
   isCurrent: boolean;
-  featuredProject?: {
-    name: string;
-    tagline: string;
-    description: string;
-  };
+  featuredProject?: FeaturedProject;
+  featuredProjects?: FeaturedProject[];
   summary: string;
   responsibilities: string[];
   technologies: string[];
@@ -25,43 +31,57 @@ export const EXPERIENCES_DATA: ExperienceItem[] = [
   {
     id: 'ariedge-ai',
     role: 'Full Stack Developer Intern',
-    company: 'Ariedge.ai',
+    company: 'Ariedge Private Limited',
+    companySubtitle: 'Agent-First Software Company',
     companyUrl: 'https://ariedge.ai',
-    period: 'Sep 2026 – Present',
+    logo: '/ariedge-logo.webp',
+    period: 'Sep 2026 – Dec 2026',
     location: 'Remote',
     type: 'Internship',
-    isCurrent: true,
-    badge: 'Current Role',
-    featuredProject: {
-      name: 'BallotNow',
-      tagline: 'Enterprise-Grade Live E-Voting Platform',
-      description:
-        'A next-generation electronic voting and governance platform ensuring transparent voter participation, candidate management, and real-time ballot tallying.',
-    },
+    isCurrent: false,
+    badge: 'Completed',
+    featuredProjects: [
+      {
+        name: 'Ember',
+        tagline: 'Enterprise AI Chatbot & RAG Platform',
+        description:
+          'Enterprise AI chatbot answering from a company’s uploaded files with streaming SSE responses, MongoDB vector search (RAG), multi-tenant database routing, and backend-enforced RBAC.',
+        url: 'https://ariedge.ai/ember/',
+      },
+      {
+        name: 'BallotNow',
+        tagline: 'E-Voting Platform for University Societies (London)',
+        description:
+          'Live electronic voting platform featuring the Candidate Portal UI built from scratch, PostgreSQL-backed REST APIs, and redesigned election workflows.',
+      },
+    ],
     summary:
-      'Working on BallotNow across frontend and backend in a full-stack capacity, architecting scalable REST APIs, building interactive UI flows, and developing the candidate portal.',
+      'Completed full-stack internship at Ariedge Private Limited (agent-first software company), shipping production features across Ember, BallotNow, Prism, Navio, and the Ariedge website.',
     responsibilities: [
-      'Engineered core features for BallotNow, a live e-voting platform, handling both UI client experiences and backend services.',
-      'Designed and redesigned high-fidelity UI screens, optimizing user journey flows, accessibility, and visual aesthetics across existing pages.',
-      'Constructed scalable backend routes and RESTful APIs, connecting them to React frontend with resilient error handling and fast data fetching.',
-      'Spearheaded the Candidate Portal UI end-to-end with supporting API integration; debugged and resolved complex issues across UI and API layers.',
-      'Collaborated closely with cross-functional engineering leads to ensure low-latency performance and high reliability for live election events.',
+      'Ember (Enterprise AI Chatbot): Built Flask REST APIs with validation and permission checks; designed role-based access control (Viewer, Editor, Admin) for shared chats, enforced on the backend for every action with custom authentication and role decorators.',
+      'Streamed AI answers using Python generators and Server-Sent Events (SSE); integrated MongoDB vector search (RAG), multi-tenant database routing, thread-safe caching, and secure secrets handling.',
+      'Built the Ember frontend (AI chat flow, chat sharing, login) using React, TypeScript, Redux Toolkit, and Tailwind CSS.',
+      'BallotNow (E-Voting Platform for University Societies in London): Designed and built the Candidate Portal UI from scratch and maintained it; built backend routes and REST APIs (PostgreSQL), connected them to the frontend, redesigned existing screens, and debugged issues across UI and API layers.',
+      'Designed the complete UI for Prism, worked as frontend developer on Navio, built the full responsive Ariedge website from scratch, and contributed to an internal AI agent project.',
     ],
     technologies: [
-      'React.js',
+      'Python',
+      'Flask',
+      'React',
       'TypeScript',
-      'Node.js',
-      'Express.js',
-      'REST APIs',
-      'PostgreSQL',
+      'Redux Toolkit',
       'Tailwind CSS',
-      'Docker',
+      'MongoDB (Vector Search / RAG)',
+      'PostgreSQL',
+      'Server-Sent Events',
+      'REST APIs',
+      'RBAC',
       'Git',
     ],
     metrics: [
-      { label: 'Role Focus', value: 'Full-Stack' },
-      { label: 'Key Product', value: 'BallotNow' },
-      { label: 'Core Tech', value: 'MERN / TS' },
+      { label: 'Role Focus', value: 'Full-Stack & AI' },
+      { label: 'Core Products', value: 'Ember & BallotNow' },
+      { label: 'UI & Web', value: 'Prism, Navio & Site' },
       { label: 'Work Mode', value: 'Remote' },
     ],
     accentColor: '#C6A15B',
