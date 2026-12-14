@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { getAssetUrl } from '../utils/assets';
 
 export function Experience3DHero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -82,8 +83,8 @@ export function Experience3DHero() {
       ctx.fill();
       ctx.stroke();
 
-      // Green Pulse Dot
-      ctx.fillStyle = '#22c55e';
+      // Gold Status Dot
+      ctx.fillStyle = '#C6A15B';
       ctx.beginPath();
       ctx.arc(136, 132, 10, 0, Math.PI * 2);
       ctx.fill();
@@ -91,29 +92,29 @@ export function Experience3DHero() {
       // Badge Text
       ctx.font = 'bold 26px "Helvetica Neue", Arial, sans-serif';
       ctx.fillStyle = '#f5f1ea';
-      ctx.fillText('CURRENTLY ACTIVE', 165, 140);
+      ctx.fillText('EXPERIENCE LOG', 165, 140);
 
       // Company Title
-      ctx.font = 'bold 56px "Helvetica Neue", Arial, sans-serif';
+      ctx.font = 'bold 52px "Helvetica Neue", Arial, sans-serif';
       ctx.fillStyle = '#ffffff';
-      ctx.fillText('ARIEDGE.AI', 100, 250);
+      ctx.fillText('ARIEDGE PVT. LTD.', 100, 250);
 
       // Role Subtitle
-      ctx.font = '500 32px "Helvetica Neue", Arial, sans-serif';
+      ctx.font = '500 30px "Helvetica Neue", Arial, sans-serif';
       ctx.fillStyle = '#C6A15B';
-      ctx.fillText('Full Stack Developer Intern', 100, 305);
+      ctx.fillText('Full Stack Developer Intern • Completed', 100, 305);
 
       // Core Product
-      ctx.font = 'bold 38px "Helvetica Neue", Arial, sans-serif';
+      ctx.font = 'bold 36px "Helvetica Neue", Arial, sans-serif';
       ctx.fillStyle = '#f5f1ea';
-      ctx.fillText('BallotNow E-Voting', 100, 410);
+      ctx.fillText('Ember AI & BallotNow', 100, 410);
 
       // Description text lines
-      ctx.font = '26px "Helvetica Neue", Arial, sans-serif';
+      ctx.font = '25px "Helvetica Neue", Arial, sans-serif';
       ctx.fillStyle = '#C9C5CC';
-      ctx.fillText('• Building full-stack UI & scalable REST APIs', 100, 480);
-      ctx.fillText('• Developed Candidate Portal & dynamic routes', 100, 540);
-      ctx.fillText('• UI redesign, data fetching & multi-layer QA', 100, 600);
+      ctx.fillText('• Ember: Flask RAG, SSE streaming & RBAC', 100, 480);
+      ctx.fillText('• BallotNow: Candidate Portal & PostgreSQL APIs', 100, 540);
+      ctx.fillText('• Prism UI, Navio & Ariedge Responsive Web', 100, 600);
 
       // Second Company Divider
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
@@ -140,6 +141,33 @@ export function Experience3DHero() {
 
     const plaqueTexture = new THREE.CanvasTexture(plaqueCanvas);
     plaqueTexture.anisotropy = 16;
+    plaqueTexture.colorSpace = THREE.SRGBColorSpace;
+
+    // Load Ariedge WebP logo onto the 3D plaque canvas
+    let isDisposed = false;
+    const ariedgeLogo = new Image();
+    ariedgeLogo.crossOrigin = 'anonymous';
+    ariedgeLogo.onload = () => {
+      if (isDisposed || !ctx) return;
+      const logoW = 240;
+      const logoH = Math.round((ariedgeLogo.height / ariedgeLogo.width) * logoW) || 82;
+      const boxX = 684;
+      const boxY = 92;
+      const padX = 16;
+      const padY = 10;
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(boxX - padX, boxY - padY, logoW + padX * 2, logoH + padY * 2, 18);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.drawImage(ariedgeLogo, boxX, boxY, logoW, logoH);
+      plaqueTexture.needsUpdate = true;
+    };
+    ariedgeLogo.src = getAssetUrl('/ariedge-logo.webp');
 
     // 3D Plaque Mesh
     const plaqueGeometry = new THREE.BoxGeometry(2.3, 2.3, 0.08);
@@ -287,6 +315,7 @@ export function Experience3DHero() {
 
     // Cleanup
     return () => {
+      isDisposed = true;
       window.removeEventListener('resize', handleResize);
       container.removeEventListener('mousemove', handleMouseMove);
       container.removeEventListener('mouseleave', handleMouseLeave);

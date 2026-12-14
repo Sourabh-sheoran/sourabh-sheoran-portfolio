@@ -348,9 +348,10 @@ export default function App() {
 
         {/* Intro Paragraph in Normal Text #C9C5CC */}
         <p className="mt-4 text-xs sm:text-[13px] text-[#C9C5CC] font-normal leading-relaxed">
-          Full-Stack Developer currently interning at{' '}
-          <span className="text-[#C6A15B] font-medium">Ariedge.ai</span> building{' '}
-          <span className="text-white font-medium">BallotNow</span>. Experienced in
+          Full-Stack Developer experienced at{' '}
+          <span className="text-[#C6A15B] font-medium">Ariedge Private Limited</span>{' '}
+          building <span className="text-white font-medium">Ember</span> &amp;{' '}
+          <span className="text-white font-medium">BallotNow</span>. Skilled in
           Python, TypeScript, and the MERN stack.
         </p>
 
